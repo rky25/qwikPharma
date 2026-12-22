@@ -1,0 +1,1047 @@
+:root {
+  --qp-teal: #063b3a;
+  --qp-teal-btn: #064946;
+  --qp-green: #08b451;
+  --qp-green-dark: #069643;
+  --qp-mint: #e8f7ee;
+  --qp-mint-card: #ebf9f1;
+  --qp-mint-pill: #dcf5e6;
+  --qp-sky-card: #eaf4fc;
+  --qp-peach-card: #fff2e3;
+  --qp-text: #063b3a;
+  --qp-muted: #4b6163;
+  --qp-subtle: #6e8184;
+  --qp-border: #e4edf0;
+  --qp-white: #ffffff;
+  --qp-shadow-sm: 0 3px 14px rgba(6, 59, 58, 0.06);
+  --qp-shadow-md: 0 8px 24px rgba(6, 59, 58, 0.09);
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  font-family: var(--font-main);
+  background: linear-gradient(180deg, #dff0fa 0%, #eef7fc 160px, #f7fcfb 360px, #ffffff 600px);
+  color: var(--qp-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea {
+  font-family: var(--font-main);
+}
+
+/* Main Responsive Shell (exact 1:1 on phones, spacious centered web app on desktop) */
+.qp-shell {
+  width: 100%;
+  max-width: 1060px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px 20px 104px;
+  position: relative;
+}
+
+/* Soft pharmacy background glow at top */
+.qp-top-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 240px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(190, 232, 248, 0.65), transparent 55%),
+    radial-gradient(circle at 12% 10%, rgba(214, 246, 230, 0.7), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.qp-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* =====================================================
+   1. HEADER (qwikPharma logo + bell with red dot)
+   ===================================================== */
+.qp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.qp-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.qp-brand-title {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.qp-brand-title .qwik { color: #063b3a; }
+.qp-brand-title .pharma { color: #08b451; }
+
+.qp-brand-tagline {
+  font-size: 11px;
+  font-weight: 600;
+  color: #164041;
+  margin-top: 2px;
+}
+
+.qp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qp-bell-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  color: #063b3a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--qp-shadow-sm);
+  cursor: pointer;
+  position: relative;
+}
+
+.qp-bell-dot {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff2d20;
+  border: 1.5px solid #ffffff;
+}
+
+/* =====================================================
+   2. LOCATION ROW + SEARCH BAR
+   ===================================================== */
+.qp-loc-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  width: fit-content;
+  margin-top: -6px;
+}
+
+.qp-loc-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #2f5152;
+  line-height: 1.2;
+}
+
+.qp-loc-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #063b3a;
+  line-height: 1.2;
+}
+
+.qp-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e7f0f3;
+  border-radius: 999px;
+  padding: 11px 16px;
+  box-shadow: var(--qp-shadow-sm);
+}
+
+.qp-search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: #063b3a;
+  outline: none;
+}
+
+.qp-search-bar input::placeholder {
+  color: #5f7175;
+}
+
+.qp-mic-btn {
+  border: none;
+  background: transparent;
+  color: #08b451;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* =====================================================
+   3. HERO BANNER ("Medicines at your doorstep.")
+   ===================================================== */
+.qp-hero-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 20px 18px 18px 20px;
+  background: linear-gradient(125deg, #c9ebfa 0%, #e5f5fc 46%, #d9eef8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 26px rgba(6, 59, 58, 0.08);
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* Subtle blurred pharmacy shelf accent on right */
+.qp-hero-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44%;
+  height: 100%;
+  background: radial-gradient(circle at 70% 45%, rgba(255, 255, 255, 0.72), transparent 72%);
+  pointer-events: none;
+}
+
+.qp-hero-left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.qp-delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #08b451;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 11px;
+  box-shadow: 0 4px 10px rgba(8, 180, 81, 0.25);
+}
+
+.qp-hero-title {
+  font-size: 25px;
+  line-height: 1.14;
+  font-weight: 800;
+  color: #063b3a;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.qp-hero-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #164141;
+  max-width: 210px;
+  margin-bottom: 14px;
+}
+
+.qp-order-now-btn {
+  border: none;
+  background: #064946;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(6, 73, 70, 0.24);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.qp-order-now-btn:hover {
+  background: #053b38;
+  transform: translateY(-1px);
+}
+
+.qp-hero-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qp-hero-art-svg {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  display: block;
+}
+
+/* =====================================================
+   4. TRUST STRIP + CAROUSEL DOTS
+   ===================================================== */
+.qp-trust-strip {
+  background: #e9f7ef;
+  border-radius: 16px;
+  padding: 12px 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+}
+
+.qp-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0d3a39;
+  line-height: 1.25;
+  border-right: 1px solid #ccead9;
+}
+
+.qp-trust-item:last-child {
+  border-right: none;
+}
+
+.qp-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: -6px;
+}
+
+.qp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #d5dfe1;
+}
+
+.qp-dot.active {
+  width: 20px;
+  background: #085843;
+}
+
+/* =====================================================
+   5. SECTION HEADINGS (with green accent bar!)
+   ===================================================== */
+.qp-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.qp-sec-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #063b3a;
+  letter-spacing: -0.02em;
+}
+
+.qp-sec-bar {
+  width: 4px;
+  height: 18px;
+  border-radius: 4px;
+  background: #08b451;
+  display: inline-block;
+}
+
+.qp-view-all {
+  border: none;
+  background: transparent;
+  color: #063b3a;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   6. "How would you like to order?" (2 BIG CARDS)
+   ===================================================== */
+.qp-order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.qp-order-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  padding: 14px 12px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--qp-shadow-sm);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.qp-order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--qp-shadow-md);
+}
+
+.qp-order-card.rx {
+  background: linear-gradient(155deg, #e8f8f0 0%, #f1fbf6 100%);
+}
+
+.qp-order-card.strip {
+  background: linear-gradient(155deg, #e6f2fc 0%, #f1f8fe 100%);
+}
+
+.qp-order-card h3 {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #063b3a;
+  margin-top: 6px;
+}
+
+.qp-order-card p {
+  font-size: 11px;
+  font-weight: 500;
+  color: #2f5152;
+  margin-top: 2px;
+}
+
+.qp-order-chevron {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #d7f3e4;
+  color: #08b451;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================
+   7. EXPLORE CATEGORIES (5 PASTEL TILES)
+   ===================================================== */
+.qp-cat-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.qp-cat-tile {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 12px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(6, 59, 58, 0.04);
+  transition: transform 0.12s ease;
+}
+
+.qp-cat-tile:hover {
+  transform: translateY(-2px);
+}
+
+.qp-cat-tile span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #063b3a;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* =====================================================
+   8. POPULAR WELLNESS ESSENTIALS (PRODUCT CARDS)
+   ===================================================== */
+.qp-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.qp-prod-card {
+  background: #ffffff;
+  border: 1px solid #e7eff2;
+  border-radius: 18px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 10px;
+  align-items: center;
+  box-shadow: var(--qp-shadow-sm);
+  position: relative;
+}
+
+.qp-prod-art {
+  width: 86px;
+  height: 86px;
+  border-radius: 12px;
+  background: #f5fbfd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qp-prod-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qp-heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  color: #556a6f;
+  cursor: pointer;
+}
+
+.qp-prod-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #063b3a;
+  padding-right: 22px;
+}
+
+.qp-prod-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #5d7074;
+}
+
+.qp-prod-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  gap: 6px;
+}
+
+.qp-prod-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: #063b3a;
+}
+
+.qp-add-pill {
+  border: none;
+  background: #dcf5e6;
+  color: #046c37;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.qp-qty-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #08b451;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.qp-qty-pill button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* =====================================================
+   9. FLOATING CART BAR
+   ===================================================== */
+.qp-cart-float {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 78px;
+  z-index: 45;
+  width: calc(100% - 28px);
+  max-width: 520px;
+  background: #063b3a;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 28px rgba(6, 59, 58, 0.3);
+}
+
+.qp-cart-checkout-btn {
+  border: none;
+  background: #08b451;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   10. FIXED BOTTOM NAVIGATION BAR (4 TABS)
+   ===================================================== */
+.qp-bottom-nav {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 620px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid #e6f0f2;
+  border-radius: 26px;
+  padding: 8px 10px 6px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: 0 10px 30px rgba(6, 59, 58, 0.12);
+  z-index: 50;
+}
+
+.qp-nav-tab {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4f6468;
+  cursor: pointer;
+  padding: 4px 0 6px;
+  position: relative;
+}
+
+.qp-nav-tab.active {
+  color: #08b451;
+  font-weight: 800;
+}
+
+.qp-nav-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 34px;
+  height: 3px;
+  border-radius: 999px;
+  background: #08b451;
+}
+
+/* =====================================================
+   11. MODALS & SHEETS (RX UPLOAD, STRIP PHOTO, GPS)
+   ===================================================== */
+.qp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 59, 58, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+}
+
+.qp-sheet {
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  border-radius: 24px 24px 0 0;
+  padding: 20px 18px 28px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qp-upload-box {
+  border: 2px dashed #99d9b4;
+  background: #eefaf3;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.qp-upload-preview {
+  width: 100%;
+  max-height: 170px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.qp-input {
+  width: 100%;
+  border: 1.5px solid #d7e5e8;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 14px;
+  color: #063b3a;
+  outline: none;
+}
+
+.qp-input:focus {
+  border-color: #08b451;
+}
+
+.qp-primary-btn {
+  width: 100%;
+  border: none;
+  background: #08b451;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.qp-primary-btn:hover {
+  background: #069643;
+}
+
+.qp-card-white {
+  background: #ffffff;
+  border: 1px solid #e4edf0;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--qp-shadow-sm);
+}
+
+.qp-toggle-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.qp-toggle-btn {
+  border: 1.5px solid #d7e5e8;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4b6163;
+  cursor: pointer;
+}
+
+.qp-toggle-btn.active {
+  border-color: #08b451;
+  background: #e9f7ef;
+  color: #064946;
+}
+
+/* Desktop Inline Nav (hidden on mobile phones) */
+.qp-desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e3eef2;
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: var(--qp-shadow-sm);
+}
+
+.qp-desktop-tab {
+  border: none;
+  background: transparent;
+  color: #41595c;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.qp-desktop-tab:hover {
+  color: #063b3a;
+  background: #f2faf6;
+}
+
+.qp-desktop-tab.active {
+  background: #08b451;
+  color: #ffffff;
+}
+
+.qp-loc-desktop {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e3eef2;
+  background: rgba(255, 255, 255, 0.94);
+  color: #063b3a;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: var(--qp-shadow-sm);
+  cursor: pointer;
+}
+
+/* =====================================================
+   RESPONSIVE: EXACT PHONE MATCH + SPACIOUS DESKTOP WEB
+   ===================================================== */
+@media (min-width: 860px) {
+  .qp-shell {
+    max-width: 1180px;
+    padding: 20px 36px 56px;
+  }
+
+  .qp-content {
+    gap: 20px;
+  }
+
+  .qp-desktop-nav {
+    display: inline-flex;
+  }
+
+  .qp-loc-desktop {
+    display: inline-flex;
+  }
+
+  .qp-loc-mobile {
+    display: none;
+  }
+
+  .qp-bottom-nav {
+    display: none;
+  }
+
+  .qp-cart-float {
+    bottom: 24px;
+  }
+
+  .qp-hero-card {
+    padding: 32px 42px;
+  }
+
+  .qp-hero-title {
+    font-size: 44px;
+  }
+
+  .qp-hero-sub {
+    font-size: 16px;
+    max-width: 420px;
+  }
+
+  .qp-hero-art-svg {
+    max-width: 300px;
+  }
+
+  .qp-trust-strip {
+    padding: 16px 14px;
+  }
+
+  .qp-trust-item {
+    font-size: 13px;
+  }
+
+  .qp-order-card {
+    flex-direction: row;
+    text-align: left;
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 20px 58px 20px 24px;
+  }
+
+  .qp-order-card h3 {
+    font-size: 16px;
+  }
+
+  .qp-order-card p {
+    font-size: 13px;
+  }
+
+  .qp-order-chevron {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    right: 18px;
+  }
+
+  .qp-cat-tile {
+    padding: 18px 10px 14px;
+  }
+
+  .qp-cat-tile span {
+    font-size: 13px;
+  }
+
+  .qp-prod-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .qp-prod-grid-cat {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .qp-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .qp-sheet {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 859px) {
+  .qp-bottom-nav {
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .qp-shell {
+    padding: 12px 14px calc(98px + env(safe-area-inset-bottom));
+  }
+
+  .qp-brand-title {
+    font-size: 24px;
+  }
+
+  .qp-brand-tagline {
+    font-size: 10.5px;
+  }
+
+  .qp-bell-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .qp-hero-card {
+    padding: 16px 12px 14px 16px;
+    grid-template-columns: 1.18fr 0.82fr;
+  }
+
+  .qp-hero-title {
+    font-size: 22px;
+  }
+
+  .qp-order-card {
+    padding: 12px 8px 12px;
+  }
+
+  .qp-order-chevron {
+    position: static;
+    margin-top: 8px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .qp-cat-row {
+    overflow-x: auto;
+    display: flex;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .qp-cat-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .qp-cat-tile {
+    min-width: 72px;
+    flex-shrink: 0;
+  }
+
+  .qp-prod-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .qp-prod-art {
+    width: 100%;
+    height: 82px;
+  }
+
+  .qp-trust-item {
+    font-size: 9.8px;
+    padding: 2px 4px;
+    gap: 4px;
+  }
+}
